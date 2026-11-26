@@ -527,6 +527,64 @@
     showToast(`规则已${rule.status === "启用" ? "启用" : "停用"}`);
   }
 
+  function confirmAction({ title, message, confirmText = "确认", tone = "default" }) {
+    return new Promise((resolve) => {
+      elements.detailEyebrow.textContent = tone === "danger" ? "IRREVERSIBLE ACTION" : "CONFIRM ACTION";
+      elements.detailTitle.textContent = title;
+      elements.detailSubtitle.textContent = message;
+      elements.detailBody.innerHTML = `
+        <div class="confirm-copy">
+          <span class="confirm-icon ${tone === "danger" ? "is-danger" : ""}" aria-hidden="true">${tone === "danger" ? "!" : "i"}</span>
+          <p>${escapeHtml(message)}</p>
+        </div>
+        <div class="confirm-actions">
+          <button class="button" type="button" data-confirm-cancel>取消</button>
+          <button class="button ${tone === "danger" ? "button-danger" : "button-primary"}" type="button" data-confirm-ok>${escapeHtml(confirmText)}</button>
+        </div>
+      `;
+
+      let settled = false;
+      const finish = (result) => {
+        if (settled) return;
+        settled = true;
+        closeDialog(elements.detailDialog);
+        resolve(result);
+      };
+
+      elements.detailBody.querySelector("[data-confirm-ok]").addEventListener("click", () => finish(true), { once: true });
+      elements.detailBody.querySelector("[data-confirm-cancel]").addEventListener("click", () => finish(false), { once: true });
+      elements.detailDialog.addEventListener("close", () => finish(false), { once: true });
+      openDialog(elements.detailDialog);
+      window.requestAnimationFrame(() => elements.detailBody.querySelector("[data-confirm-ok]").focus());
+    });
+  }
+
+  async function clearDemoData() {
+    const confirmed = await confirmAction({
+      title: "重置演示数据",
+      message: "将清除当前浏览器中新增或修改的规则与操作记录，并恢复初始脱敏演示数据。",
+      confirmText: "恢复初始数据",
+      tone: "danger"
+    });
+    if (!confirmed) return;
+    try {
+      window.localStorage.removeItem(STORAGE_RULES);
+      window.localStorage.removeItem(STORAGE_LOGS);
+    } catch (error) {
+      // Reset still applies to the in-memory data if storage is unavailable.
+    }
+    state.rules = structuredClone(DEFAULT_RULES);
+    state.logs = structuredClone(DEFAULT_LOGS);
+    state.filters = { search: "", department: "", trigger: "", status: "" };
+    elements.ruleSearch.value = "";
+    elements.ruleDepartment.value = "";
+    elements.ruleTrigger.value = "";
+    elements.ruleStatus.value = "";
+    renderRules();
+    renderRecords();
+    showToast("已恢复初始脱敏演示数据");
+  }
+
   function auditListHtml(logs) {
     return `
       <ol class="audit-list">
@@ -572,7 +630,12 @@
         <li><span>03</span><div><strong>验证规则优先级</strong><p>在“规则试算”中模拟订单事件，系统会按渠道、保值换新、企业购等优先级计算。</p></div></li>
         <li><span>04</span><div><strong>追溯变更</strong><p>保存、启停规则会生成日志，可在规则行内或“变更记录”页面查看。</p></div></li>
       </ol>
+      <div class="help-reset">
+        <div><strong>恢复初始状态</strong><p>清除当前浏览器里的演示修改，不影响其他评审设备。</p></div>
+        <button class="button button-danger-quiet" id="reset-demo-data" type="button">重置数据</button>
+      </div>
     `;
+    elements.detailBody.querySelector("#reset-demo-data").addEventListener("click", clearDemoData);
     openDialog(elements.detailDialog);
   }
 

@@ -138,6 +138,30 @@ svg {
   font-size: 13px;
 }
 
+.button-danger {
+  color: #fff;
+  background: var(--app-red);
+  border-color: var(--app-red);
+}
+
+.button-danger:hover {
+  color: #fff;
+  background: #a9332d;
+  border-color: #a9332d;
+}
+
+.button-danger-quiet {
+  color: var(--app-red);
+  background: #fff;
+  border-color: #f0bbb8;
+}
+
+.button-danger-quiet:hover {
+  color: #a9332d;
+  background: var(--app-red-soft);
+  border-color: #e9a39e;
+}
+
 .button svg {
   width: 15px;
   height: 15px;
@@ -2776,6 +2800,77 @@ svg {
   color: var(--admin-text-secondary);
   font-size: 9px;
   line-height: 1.65;
+}
+
+.help-reset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 12px;
+  background: #fffafa;
+  border: 1px solid #f2cecb;
+  border-radius: 7px;
+}
+
+.help-reset strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 550;
+}
+
+.help-reset p {
+  margin: 2px 0 0;
+  color: var(--admin-text-tertiary);
+  font-size: 8px;
+}
+
+.help-reset .button {
+  flex: 0 0 auto;
+}
+
+.confirm-copy {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+  padding: 16px;
+  background: var(--admin-surface-subtle);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+}
+
+.confirm-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--admin-primary);
+  background: var(--admin-primary-soft);
+  border-radius: 50%;
+  font-family: var(--app-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.confirm-icon.is-danger {
+  color: var(--app-red);
+  background: var(--app-red-soft);
+}
+
+.confirm-copy p {
+  margin: 6px 0 0;
+  color: var(--admin-text-secondary);
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 /* Feedback */

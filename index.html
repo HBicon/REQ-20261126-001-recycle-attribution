@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="回收单归属部门及指标配置交互原型，包含业务流程、规则管理、规则试算与变更追溯。"
+    />
+    <title>回收单归属规则｜业务交互原型</title>
+    <link rel="stylesheet" href="./assets/app.css" />
+    <link rel="stylesheet" href="./assets/admin-shell.css" />
+  </head>
+  <body class="admin-body app-body">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <div
+      class="admin-shell"
+      id="admin-shell"
+      data-storage-key="req-20261126-recycle-attribution-shell"
+    >
+      <aside class="admin-sider" id="admin-sider" aria-label="后台菜单">
+        <div class="admin-sider-brand">
+          <a class="admin-brand" href="#flow" aria-label="回收归属配置中心">
+            <span class="admin-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7h8.5a4.5 4.5 0 0 1 0 9H10" />
+                <path d="m12 3-3 4 3 4M9 12l-3 4 3 4" />
+                <circle cx="6.5" cy="7" r="2.5" />
+                <circle cx="6.5" cy="20" r="2.5" />
+              </svg>
+            </span>
+            <span class="admin-brand-text">
+              <strong>回收归属中心</strong>
+              <small>ATTRIBUTION CONSOLE</small>
+            </span>
+          </a>
+          <button class="admin-sider-close" id="admin-sider-close" type="button" aria-label="关闭菜单">×</button>
+        </div>
+
+        <nav class="admin-menu" aria-label="主导航">
+          <div class="admin-menu-group" aria-labelledby="menu-group-flow">
+            <div class="admin-menu-group-title" id="menu-group-flow">工作台</div>
+            <a class="admin-menu-item nav-item is-active" href="#flow" data-nav="flow" aria-current="page" title="业务流程">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="6" height="6" rx="1.5" />
+                  <rect x="15" y="15" width="6" height="6" rx="1.5" />
+                  <path d="M9 6h3a4 4 0 0 1 4 4v2M6 9v3a4 4 0 0 0 4 4h2" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">业务流程</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-config">
+            <div class="admin-menu-group-title" id="menu-group-config">配置</div>
+            <a class="admin-menu-item nav-item" href="#rules" data-nav="rules" title="归属规则">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                  <circle cx="8" cy="6" r="1.7" fill="currentColor" stroke="none" />
+                  <circle cx="16" cy="12" r="1.7" fill="currentColor" stroke="none" />
+                  <circle cx="10" cy="18" r="1.7" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">归属规则</span>
+              <span class="admin-menu-extra" id="menu-rule-count">6</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-log">
+            <div class="admin-menu-group-title" id="menu-group-log">规则与事件</div>
+            <a class="admin-menu-item nav-item" href="#records" data-nav="records" title="变更记录">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5M12 7v5l3 2" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">变更记录</span>
+            </a>
+          </div>
+
+          <div class="admin-menu-group" aria-labelledby="menu-group-simulate">
+            <div class="admin-menu-group-title" id="menu-group-simulate">验证与追溯</div>
+            <a class="admin-menu-item nav-item" href="#simulator" data-nav="simulator" title="规则试算">
+              <span class="admin-menu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3h6M10 3v5l-5 9.2A2.2 2.2 0 0 0 6.9 21h10.2a2.2 2.2 0 0 0 1.9-3.8L14 8V3" />
+                  <path d="M7.5 15h9" />
+                </svg>
+              </span>
+              <span class="admin-menu-label">规则试算</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="admin-sider-footer">
+          <div class="admin-sider-status"><span>原型版本</span><strong>v1.0</strong></div>
+          <div class="admin-sider-status"><span>运行状态</span><strong><i aria-hidden="true"></i>演示数据</strong></div>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button
+              class="admin-sidebar-trigger"
+              id="admin-sidebar-trigger"
+              type="button"
+              aria-controls="admin-sider"
+              aria-expanded="true"
+              aria-label="收起菜单"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="admin-header-title" id="admin-header-title">业务流程</div>
+            <span class="admin-header-divider" aria-hidden="true"></span>
+            <span class="admin-env"><i aria-hidden="true"></i><span>演示环境</span></span>
+          </div>
+          <div class="admin-header-right">
+            <span class="admin-demo-badge">脱敏演示</span>
+            <button class="button button-quiet header-help" id="open-help" type="button">操作说明</button>
+            <button class="button button-quiet header-export" id="export-rules" type="button">导出规则</button>
+            <button class="button button-primary" id="header-create-rule" type="button">新建规则</button>
+            <div class="admin-user" aria-label="当前用户：运营管理员">
+              <span class="admin-avatar" aria-hidden="true">运</span>
+              <span class="admin-user-name">运营管理员</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="workspace admin-workspace" id="main-content" tabindex="-1">
+          <div class="context-line">
+            <nav class="breadcrumb" aria-label="面包屑">
+              <span>回收归属中心</span><b id="breadcrumb-group">工作台</b><span id="breadcrumb-current">业务流程</span>
+            </nav>
+            <div class="context-meta"><span class="live-dot"></span>配置已同步</div>
+          </div>
+
+          <section class="page is-active" id="page-flow" data-page="flow" aria-labelledby="flow-title">
+            <div class="page-head">
+              <div>
+                <div class="eyebrow">ATTRIBUTION JOURNEY · 回收归属全链路</div>
+                <h1 id="flow-title">回收单归属业务流程</h1>
+                <p>从订单成交、来源识别到部门扭转，一张图看清规则如何生效。点击节点查看规则与触发条件。</p>
+              </div>
+              <div class="page-actions">
+                <button class="button" id="flow-open-rules" type="button">查看全部规则</button>
+                <button class="button button-primary" id="flow-create-rule" type="button">
+                  <span aria-hidden="true">＋</span> 配置归属
+                </button>
+              </div>
+            </div>
+
+            <div class="insight-strip" role="note">
+              <div class="insight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z" />
+                  <path d="M9 22h6M9 17h6" />
+                </svg>
+              </div>
+              <div>
+                <strong>规则只做一次有效扭转</strong>
+                <span>默认按成交标记归属；命中多个事件时按优先级取最高项，渠道规则优先于其他条件。</span>
+              </div>
+              <button class="text-button" id="flow-try-rule" type="button">去试算 <span aria-hidden="true">→</span></button>
+            </div>
+
+            <div class="flow-toolbar">
+              <div class="flow-filters" role="group" aria-label="流程分支筛选">
+                <button class="filter-chip is-active" type="button" data-branch-filter="all">全部路径</button>
+                <button class="filter-chip" type="button" data-branch-filter="buyer">买家成交</button>
+                <button class="filter-chip" type="button" data-branch-filter="self">自营扭转</button>
+              </div>
+              <div class="flow-legend" aria-label="流程节点图例">
+                <span><i class="legend-dot is-event"></i>成交事件</span>
+                <span><i class="legend-dot is-rule"></i>归属规则</span>
+                <span><i class="legend-dot is-owner"></i>归属部门</span>
+              </div>
+            </div>
+
+            <div class="flow-layout">
+              <div class="flow-canvas" id="flow-canvas" aria-label="回收单归属业务流程图">
+                <div class="flow-origin">
+                  <button
+                    class="flow-node flow-node-owner is-selected"
+                    type="button"
+                    data-flow-node="order"
+                    data-node-title="订单成交"
+                    data-node-description="订单进入成交节点后，先按中标方生成默认归属，再判断是否命中扭转规则。"
+                    data-node-rules="全部规则"
+                  >
+                    <span class="node-kicker">START</span>
+                    <strong>订单成交</strong>
+                    <small>生成初始归属</small>
+                  </button>
+                </div>
+
+                <div class="flow-connector" aria-hidden="true"></div>
+
+                <div class="flow-defaults">
+                  <button
+                    class="flow-node flow-node-default"
+                    type="button"
+                    data-flow-node="buyer-default"
+                    data-node-title="买家中标 → 生态"
+                    data-node-description="订单成交时，买家中标默认标记为生态部门；后续仍可能因售后等事件发生一次扭转。"
+                    data-node-rules="按买家手机号、保值换新、买家售后退款、买家售前取消"
+                  >
+                    <span class="flow-node-icon" aria-hidden="true">生</span>
+                    <span><strong>买家中标</strong><small>默认归属：生态</small></span>
+                  </button>
+                  <button
+                    class="flow-node flow-node-default"
+                    type="button"
+                    data-flow-node="self-default"
+                    data-node-title="非买家中标 → 自营"
+                    data-node-description="订单成交时，非买家中标默认标记为自营部门；命中配置规则后可更新归属。"
+                    data-node-rules="按渠道、按机器人类型、企业购"
+                  >
+                    <span class="flow-node-icon is-amber" aria-hidden="true">自</span>
+                    <span><strong>非买家中标</strong><small>默认归属：自营</small></span>
+                  </button>
+                </div>
+
+                <div class="flow-split" aria-hidden="true">
+                  <span></span><span></span>
+                </div>
+
+                <div class="flow-branches">
+                  <section class="flow-branch" data-branch="buyer" aria-labelledby="buyer-branch-title">
+                    <header class="flow-branch-head">
+                      <span class="branch-index">02</span>
+                      <div>
+                        <h2 id="buyer-branch-title">买家成交</h2>
+                        <p>买家订单与售后事件</p>
+                      </div>
+                      <span class="branch-count">5 类来源</span>
+                    </header>
+                    <div class="flow-node-list">
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="buyer-standard"
+                        data-node-title="买家-买家成交"
+                        data-node-description="买家直接中标成交，保留原始回收标签；未命中扭转规则时归属生态。"
+                        data-node-rules="保值换新、按买家手机号"
+                      >
+                        <strong>买家成交</strong><span>原始标签</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="enterprise"
+                        data-node-title="买家-企业购"
+                        data-node-description="买家报企业购订单成交，按企业购规则判断最终归属。"
+                        data-node-rules="企业购"
+                      >
+                        <strong>企业购</strong><span>买家报单</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="ai"
+                        data-node-title="买家-AI 报价"
+                        data-node-description="买家使用包销机器人报价并中标成交，可命中机器人类型规则。"
+                        data-node-rules="按机器人类型"
+                      >
+                        <strong>AI 报价</strong><span>包销机器人</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="tradein"
+                        data-node-title="买家-保值换新"
+                        data-node-description="买家报保值换新订单成交，保值换新优先级高于手机号与机器人条件。"
+                        data-node-rules="保值换新"
+                      >
+                        <strong>保值换新</strong><span>回收类型</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event is-muted-event"
+                        type="button"
+                        data-flow-node="enterprise-legacy"
+                        data-node-title="买家-企业版"
+                        data-node-description="旧企业版入口，原型中保留来源标识；正式实现需确认是否已废弃。"
+                        data-node-rules="待确认"
+                      >
+                        <strong>企业版</strong><span>来源待确认</span>
+                      </button>
+                    </div>
+                  </section>
+
+                  <section class="flow-branch" data-branch="self" aria-labelledby="self-branch-title">
+                    <header class="flow-branch-head">
+                      <span class="branch-index">03</span>
+                      <div>
+                        <h2 id="self-branch-title">自营扭转</h2>
+                        <p>自营成交、售后与渠道事件</p>
+                      </div>
+                      <span class="branch-count">6 类来源</span>
+                    </header>
+                    <div class="flow-node-list">
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="buyer-to-self"
+                        data-node-title="买家-转自营"
+                        data-node-description="未发起售后前转闪回成交，可由闪回规则改判为自营。"
+                        data-node-rules="按渠道"
+                      >
+                        <strong>转自营</strong><span>售前转闪回</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="aftersale"
+                        data-node-title="生态-售后退货"
+                        data-node-description="买家成交后发起售后退货，按售后规则更新归属并记录轨迹。"
+                        data-node-rules="买家售后退款"
+                      >
+                        <strong>售后退货</strong><span>发起售后</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="custom"
+                        data-node-title="自定义买家号"
+                        data-node-description="指定买家手机号报价转生态成交，手机号规则优先级低于渠道。"
+                        data-node-rules="按买家手机号"
+                      >
+                        <strong>自定义</strong><span>指定买家号</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="no-bid"
+                        data-node-title="生态-无人报价"
+                        data-node-description="生态业务单元配置的兜底机器人生成成交订单，按机器人类型改判归属。"
+                        data-node-rules="按机器人类型"
+                      >
+                        <strong>无人报价</strong><span>兜底机器人</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="floor-price"
+                        data-node-title="生态-平台兜底报价"
+                        data-node-description="生态业务单元配置的保价一口价机器人成交，按机器人组匹配。"
+                        data-node-rules="按机器人类型"
+                      >
+                        <strong>平台兜底</strong><span>保价一口价</span>
+                      </button>
+                      <button
+                        class="flow-node flow-node-event"
+                        type="button"
+                        data-flow-node="channel"
+                        data-node-title="生态-生态渠道"
+                        data-node-description="指定业务闲鱼通知兜底成交，渠道条件作为最高优先级规则。"
+                        data-node-rules="按渠道"
+                      >
+                        <strong>生态渠道</strong><span>渠道 ID 脱敏</span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="flow-converge" aria-hidden="true">
+                  <span></span><span></span><i>规则匹配</i>
+                </div>
+
+                <button
+                  class="flow-node flow-node-decision"
+                  type="button"
+                  data-flow-node="decision"
+                  data-node-title="规则决策与更新"
+                  data-node-description="按“渠道 > 保值换新 > 企业购 > 买家手机号 > 其他”取最高优先级规则；一个订单最多扭转一次，并同步部门回收类型。"
+                  data-node-rules="全部启用规则"
+                >
+                  <span class="decision-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M5 7h14M5 12h9M5 17h6" />
+                      <path d="m16 15 2 2 3-4" />
+                    </svg>
+                  </span>
+                  <span><strong>规则决策与更新</strong><small>命中最高优先级 · 最多扭转一次</small></span>
+                  <span class="node-status">自动执行</span>
+                </button>
+
+                <div class="flow-outputs">
+                  <button
+                    class="flow-node flow-node-output is-ecology"
+                    type="button"
+                    data-flow-node="output-buyer"
+                    data-node-title="最终归属：生态"
+                    data-node-description="订单标签更新为生态，同时写入关联部门回收类型，供后续报表取值。"
+                    data-node-rules="生态类规则"
+                  >
+                    <span class="output-label">FINAL</span>
+                    <strong>生态</strong>
+                    <small>买家成交 / 生态规则</small>
+                  </button>
+                  <button
+                    class="flow-node flow-node-output is-self"
+                    type="button"
+                    data-flow-node="output-self"
+                    data-node-title="最终归属：自营"
+                    data-node-description="订单标签更新为自营，同时写入关联部门回收类型，供后续报表取值。"
+                    data-node-rules="自营类规则"
+                  >
+                    <span class="output-label">FINAL</span>
+                    <strong>自营</strong>
+                    <small>非买家中标 / 扭转规则</small>
+                  </button>
+                </div>
+              </div>
+
+              <aside class="flow-inspector" aria-labelledby="flow-inspector-title">
+                <div class="inspector-head">
+                  <span class="inspector-label">NODE DETAIL</span>
+                  <span class="inspector-status"><i></i>已同步</span>
+                </div>
+                <h2 id="flow-inspector-title">订单成交</h2>
+                <p id="flow-inspector-description">订单进入成交节点后，先按中标方生成默认归属，再判断是否命中扭转规则。</p>
+                <div class="inspector-section">
+                  <span>关联规则</span>
+                  <strong id="flow-inspector-rules">全部规则</strong>
+                </div>
+                <div class="inspector-section">
+                  <span>执行方式</span>
+                  <strong>系统自动匹配</strong>
+                </div>
+                <div class="inspector-priority">
+                  <div class="priority-head"><span>触发优先级</span><small>高 → 低</small></div>
+                  <ol>
+                    <li><b>01</b><span>按渠道</span><em>10</em></li>
+                    <li><b>02</b><span>保值换新</span><em>20</em></li>
+                    <li><b>03</b><span>企业购</span><em>30</em></li>
+                    <li><b>04</b><span>按买家手机号</span><em>40</em></li>
+                    <li><b>05</b><span>其他条件</span><em>50+</em></li>
+                  </ol>
+                </div>
+                <button class="button button-primary inspector-action" id="inspector-try" type="button">用此节点试算</button>
+              </aside>
+            </div>
+          </section>
+
+          <section class="page" id="page-rules" data-page="rules" aria-labelledby="rules-title" hidden>
+            <div class="page-head">
+              <div>
+                <div class="eyebrow">RULE MANAGEMENT · 订单归属配置</div>
+                <h1 id="rules-title">回收单归属规则</h1>
+                <p>维护成交条件与归属部门。规则保存后在订单成交时生效，并写入操作轨迹。</p>
+              </div>
+              <div class="page-actions">
+                <button class="button" id="rules-view-flow" type="button">查看流程</button>
+                <button class="button button-primary" id="rules-create" type="button">
+                  <span aria-hidden="true">＋</span> 新建规则
+                </button>
+              </div>
+            </div>
+
+            <div class="stat-grid" aria-label="规则概览">
+              <article class="stat-card">
+                <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10" /><circle cx="8" cy="6" r="1.5" fill="currentColor" stroke="none" /></svg></div>
+                <div><span>启用规则</span><strong id="stat-active">6</strong><small>覆盖 7 类触发条件</small></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-icon is-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg></div>
+                <div><span>今日命中</span><strong>1,284</strong><small><em>+8.4%</em> 较昨日</small></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-icon is-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h8a4 4 0 0 1 0 8H9" /><path d="m12 18-3 4-3-4M9 12l-3 4 3 4" /></svg></div>
+                <div><span>发生扭转</span><strong>73</strong><small>占总成交 5.7%</small></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-icon is-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V7l-8-4Z" /><path d="m9 12 2 2 4-5" /></svg></div>
+                <div><span>执行异常</span><strong>0</strong><small>最近 24 小时</small></div>
+              </article>
+            </div>
+
+            <div class="rules-layout">
+              <section class="panel rules-panel" aria-labelledby="rule-list-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 id="rule-list-title">规则列表</h2>
+                    <p>按触发优先级执行，重复条件需合并配置。</p>
+                  </div>
+                  <button class="icon-button" type="button" id="refresh-rules" aria-label="刷新规则" title="刷新规则">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 7v5h-5M4 17v-5h5" /><path d="M6.1 8A7 7 0 0 1 18.5 7M17.9 16A7 7 0 0 1 5.5 17" /></svg>
+                  </button>
+                </div>
+                <div class="filter-bar">
+                  <label class="search-field">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
+                    <span class="sr-only">搜索规则名称、触发值或回收类型</span>
+                    <input id="rule-search" type="search" placeholder="搜索规则名称、触发值或回收类型" autocomplete="off" />
+                  </label>
+                  <label class="select-field"><span class="sr-only">最终归属部门</span><select id="rule-department"><option value="">全部部门</option><option value="生态">生态</option><option value="自营">自营</option></select></label>
+                  <label class="select-field"><span class="sr-only">触发条件</span><select id="rule-trigger"><option value="">全部条件</option><option>按渠道</option><option>按买家手机号</option><option>按机器人类型</option><option>保值换新</option><option>企业购</option><option>买家售后退款</option><option>买家售前取消</option></select></label>
+                  <label class="select-field"><span class="sr-only">规则状态</span><select id="rule-status"><option value="">全部状态</option><option value="启用">启用</option><option value="停用">停用</option></select></label>
+                  <button class="button button-primary" id="apply-filter" type="button">查询</button>
+                  <button class="button button-ghost" id="reset-filter" type="button">重置</button>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <caption class="sr-only">回收单归属规则列表</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">规则名称</th>
+                        <th scope="col">最终归属</th>
+                        <th scope="col">触发条件</th>
+                        <th scope="col">触发值</th>
+                        <th scope="col">关联回收类型</th>
+                        <th scope="col">状态</th>
+                        <th scope="col">操作人 / 时间</th>
+                        <th scope="col">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rule-table-body"></tbody>
+                  </table>
+                  <div class="empty-state" id="rule-empty" hidden>
+                    <div class="empty-icon" aria-hidden="true">⌕</div>
+                    <strong>没有找到匹配规则</strong>
+                    <span>调整筛选条件，或新建一条归属规则。</span>
+                    <button class="button" type="button" data-empty-reset>清空筛选</button>
+                  </div>
+                </div>
+                <div class="table-footer">
+                  <span id="rule-result-count">共 6 条规则</span>
+                  <span>数据保存在当前浏览器，用于交互演示</span>
+                </div>
+              </section>
+
+              <aside class="rules-aside">
+                <section class="panel priority-panel" aria-labelledby="priority-title">
+                  <div class="panel-head compact">
+                    <div>
+                      <h2 id="priority-title">执行优先级</h2>
+                      <p>同一订单最多扭转一次。</p>
+                    </div>
+                    <span class="panel-badge">高 → 低</span>
+                  </div>
+                  <ol class="priority-list">
+                    <li><span>1</span><div><strong>按渠道</strong><small>渠道成交订单</small></div><em>P10</em></li>
+                    <li><span>2</span><div><strong>保值换新</strong><small>回收单类型匹配</small></div><em>P20</em></li>
+                    <li><span>3</span><div><strong>企业购</strong><small>买家报企业购订单</small></div><em>P30</em></li>
+                    <li><span>4</span><div><strong>按买家手机号</strong><small>指定买家直接更新</small></div><em>P40</em></li>
+                    <li><span>5</span><div><strong>其他条件</strong><small>机器人、售后、取消</small></div><em>P50+</em></li>
+                  </ol>
+                </section>
+                <section class="panel note-panel" aria-labelledby="note-title">
+                  <div class="note-title"><span aria-hidden="true">!</span><h2 id="note-title">配置提示</h2></div>
+                  <p>“按机器人类型”支持多选。生态回收建议使用包销、无人报价、兜底保价一口价机器人。</p>
+                  <button class="text-button" id="note-open-flow" type="button">在流程中查看映射 <span aria-hidden="true">→</span></button>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <section class="page" id="page-records" data-page="records" aria-labelledby="records-title" hidden>
+            <div class="page-head">
+              <div>
+                <div class="eyebrow">AUDIT TRAIL · 全量变更追溯</div>
+                <h1 id="records-title">归属变更记录</h1>
+                <p>追踪规则配置与订单归属变化，支持按事件类型快速筛选。</p>
+              </div>
+              <div class="page-actions">
+                <button class="button" id="records-export" type="button">导出记录</button>
+              </div>
+            </div>
+
+            <div class="records-layout">
+              <section class="panel records-panel" aria-labelledby="activity-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 id="activity-title">最近活动</h2>
+                    <p>演示环境保留最近 30 天操作摘要。</p>
+                  </div>
+                  <label class="select-field compact-select">
+                    <span class="sr-only">筛选事件类型</span>
+                    <select id="record-type">
+                      <option value="">全部事件</option>
+                      <option value="规则变更">规则变更</option>
+                      <option value="归属扭转">归属扭转</option>
+                      <option value="规则发布">规则发布</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="timeline" id="record-timeline"></div>
+              </section>
+
+              <aside class="panel summary-panel" aria-labelledby="audit-summary-title">
+                <div class="panel-head compact">
+                  <div>
+                    <h2 id="audit-summary-title">本月摘要</h2>
+                    <p>截至 2026-11-26</p>
+                  </div>
+                </div>
+                <div class="summary-ring" style="--ring-value: 72">
+                  <div><strong>72%</strong><span>规则自动处理率</span></div>
+                </div>
+                <dl class="summary-list">
+                  <div><dt>规则变更</dt><dd>12 次</dd></div>
+                  <div><dt>发生归属扭转</dt><dd>73 单</dd></div>
+                  <div><dt>人工复核</dt><dd>3 单</dd></div>
+                  <div><dt>异常记录</dt><dd>0 条</dd></div>
+                </dl>
+                <div class="summary-note">每次配置保存都会记录操作人、时间和字段变化。</div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="page" id="page-simulator" data-page="simulator" aria-labelledby="simulator-title" hidden>
+            <div class="page-head">
+              <div>
+                <div class="eyebrow">RULE SIMULATOR · 无副作用验证</div>
+                <h1 id="simulator-title">归属规则试算</h1>
+                <p>输入一笔模拟订单，验证默认归属、命中规则与最终部门。试算不会写入真实订单。</p>
+              </div>
+              <div class="page-actions">
+                <button class="button" id="simulator-open-rules" type="button">管理规则</button>
+              </div>
+            </div>
+
+            <div class="simulator-layout">
+              <section class="panel simulator-form-panel" aria-labelledby="simulator-form-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 id="simulator-form-title">模拟订单</h2>
+                    <p>填写成交结果与可能触发的事件。</p>
+                  </div>
+                  <span class="step-counter">INPUT</span>
+                </div>
+                <form id="simulator-form" class="simulator-form">
+                  <fieldset class="form-section">
+                    <legend><span>01</span>成交结果</legend>
+                    <div class="field">
+                      <label for="sim-buyer">中标方</label>
+                      <select id="sim-buyer" name="buyer">
+                        <option value="buyer">买家中标</option>
+                        <option value="non-buyer">非买家中标</option>
+                      </select>
+                      <small>决定订单的初始归属部门。</small>
+                    </div>
+                    <div class="field">
+                      <label for="sim-order-type">订单类型</label>
+                      <select id="sim-order-type" name="orderType">
+                        <option value="standard">普通回收成交</option>
+                        <option value="tradein">保值换新</option>
+                        <option value="enterprise">企业购</option>
+                        <option value="aftersale">买家售后退款</option>
+                        <option value="cancel">买家售前取消</option>
+                      </select>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-section">
+                    <legend><span>02</span>触发事件</legend>
+                    <div class="field">
+                      <label for="sim-channel">成交渠道</label>
+                      <select id="sim-channel" name="channel">
+                        <option value="">不指定渠道</option>
+                        <option value="闲鱼兜底回收">闲鱼兜底回收</option>
+                        <option value="闲鱼寄卖">闲鱼寄卖</option>
+                        <option value="生态渠道">生态渠道</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="sim-robot">成交机器人</label>
+                      <select id="sim-robot" name="robot">
+                        <option value="">非机器人成交</option>
+                        <option value="包销机器人">包销机器人</option>
+                        <option value="无人报价机器人">无人报价机器人</option>
+                        <option value="兜底保价一口价机器人">兜底保价一口价机器人</option>
+                        <option value="精准机器人">精准机器人</option>
+                      </select>
+                    </div>
+                    <label class="check-field">
+                      <input id="sim-phone-hit" type="checkbox" />
+                      <span><strong>买家手机号命中指定名单</strong><small>模拟手机号规则匹配成功</small></span>
+                    </label>
+                  </fieldset>
+
+                  <div class="simulator-actions">
+                    <button class="button button-primary button-large" type="submit">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
+                      开始试算
+                    </button>
+                    <button class="button button-large" type="reset">重置</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="panel result-panel" aria-labelledby="result-title">
+                <div class="panel-head">
+                  <div>
+                    <h2 id="result-title">试算结果</h2>
+                    <p>按已启用规则的执行优先级计算。</p>
+                  </div>
+                  <span class="step-counter is-result">OUTPUT</span>
+                </div>
+                <div id="simulator-empty" class="simulator-empty">
+                  <div class="sim-empty-visual" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 5 11 7-11 7V5Z" /></svg>
+                  </div>
+                  <strong>等待试算</strong>
+                  <p>提交左侧模拟订单后，这里将展示归属变化、命中规则与决策依据。</p>
+                </div>
+                <div id="simulator-result" class="simulator-result" hidden>
+                  <div class="result-banner" id="sim-result-banner">
+                    <span class="result-status" id="sim-result-status">已命中规则</span>
+                    <span class="result-code" id="sim-result-code">SIM-20261126-001</span>
+                  </div>
+                  <div class="owner-transition">
+                    <div class="owner-box">
+                      <span>初始归属</span>
+                      <strong id="sim-initial-owner">生态</strong>
+                      <small>按成交标记</small>
+                    </div>
+                    <div class="transition-arrow" aria-label="更新为">
+                      <span></span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M15 8l4 4-4 4" /></svg>
+                    </div>
+                    <div class="owner-box is-final">
+                      <span>最终归属</span>
+                      <strong id="sim-final-owner">自营</strong>
+                      <small id="sim-change-label">发生 1 次扭转</small>
+                    </div>
+                  </div>
+                  <div class="matched-rule">
+                    <div class="matched-head"><span>命中规则</span><span id="sim-priority-badge" class="priority-badge">P10</span></div>
+                    <h3 id="sim-rule-name">闲鱼兜底回收</h3>
+                    <p id="sim-rule-reason">成交渠道为“闲鱼兜底回收”，执行按渠道规则。</p>
+                    <div class="matched-meta">
+                      <span>关联回收类型</span><strong id="sim-recycle-type">闲鱼兜底回收</strong>
+                    </div>
+                  </div>
+                  <div class="decision-trace">
+                    <div class="trace-title"><span>决策轨迹</span><small>高优先级到低优先级</small></div>
+                    <ol id="sim-trace-list"></ol>
+                  </div>
+                  <div class="result-note">
+                    <span aria-hidden="true">i</span>
+                    <p>该结果仅用于规则验证。正式订单在一个生命周期内最多发生一次归属扭转。</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <footer class="workspace-footer">
+            <span>REQ-20261126-001 · 回收单归属规则交互原型</span>
+            <span>静态演示 · 数据已脱敏 · 不连接真实业务系统</span>
+          </footer>
+        </main>
+      </div>
+
+      <button class="admin-mask" id="admin-mask" type="button" aria-label="关闭菜单"></button>
+    </div>
+
+    <dialog class="app-dialog rule-dialog" id="rule-dialog" aria-labelledby="rule-dialog-title">
+      <form id="rule-form" method="dialog">
+        <div class="dialog-header">
+          <div>
+            <span class="dialog-eyebrow">ORDER ATTRIBUTION</span>
+            <h2 id="rule-dialog-title">配置订单归属</h2>
+            <p>订单成交时自动执行，保存后计入规则的优先级队列。</p>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="关闭弹窗">×</button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="modal-grid">
+            <div class="field span-2">
+              <label for="form-rule-name">规则名称 <em>*</em></label>
+              <input id="form-rule-name" name="name" type="text" maxlength="30" placeholder="例如：闲鱼兜底回收转自营" required />
+              <small>用于列表识别，建议描述触发条件与最终归属。</small>
+            </div>
+
+            <fieldset class="field span-2 department-field">
+              <legend>最终归属部门 <em>*</em></legend>
+              <div class="segmented-control">
+                <label>
+                  <input type="radio" name="department" value="生态" checked />
+                  <span><i class="department-dot is-ecology"></i><strong>生态</strong><small>生态业务部门</small></span>
+                </label>
+                <label>
+                  <input type="radio" name="department" value="自营" />
+                  <span><i class="department-dot is-self"></i><strong>自营</strong><small>自营业务部门</small></span>
+                </label>
+              </div>
+              <div class="inline-note">未命中扭转条件时，仍按订单成交时的买家中标标记归属。</div>
+            </fieldset>
+
+            <div class="field">
+              <label for="form-trigger">触发条件 <em>*</em></label>
+              <select id="form-trigger" name="trigger">
+                <option value="按渠道">按渠道</option>
+                <option value="按买家手机号">按买家手机号</option>
+                <option value="按机器人类型">按机器人类型</option>
+                <option value="保值换新">保值换新</option>
+                <option value="企业购">企业购</option>
+                <option value="买家售后退款">买家售后退款</option>
+                <option value="买家售前取消">买家售前取消</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="form-recycle-type">关联回收类型 <em>*</em></label>
+              <select id="form-recycle-type" name="recycleType" required>
+                <option value="">请选择</option>
+                <option>闲鱼兜底回收</option>
+                <option>保值换新</option>
+                <option>企业购</option>
+                <option>生态机器人回收</option>
+                <option>买家售后退款</option>
+                <option>买家售前取消</option>
+              </select>
+            </div>
+
+            <div class="field span-2 condition-value-field" id="condition-value-field">
+              <div id="condition-channel" data-condition="按渠道">
+                <label for="form-channel">选择渠道 <em>*</em></label>
+                <select id="form-channel" name="channel">
+                  <option value="">请选择渠道</option>
+                  <option>闲鱼兜底回收</option>
+                  <option>闲鱼寄卖</option>
+                  <option>生态渠道</option>
+                  <option>其他渠道</option>
+                </select>
+              </div>
+              <div id="condition-phone" data-condition="按买家手机号" hidden>
+                <label for="form-phone">买家手机号 <em>*</em></label>
+                <textarea id="form-phone" name="phone" rows="3" placeholder="录入脱敏手机号，多个号码用英文逗号隔开"></textarea>
+                <small>公网演示仅支持脱敏号码，请勿录入真实个人信息。</small>
+              </div>
+              <div id="condition-robot" data-condition="按机器人类型" hidden>
+                <span class="field-label">选择机器人 <em>*</em></span>
+                <div class="checkbox-grid">
+                  <label><input type="checkbox" name="robot" value="包销机器人" /><span>包销机器人</span></label>
+                  <label><input type="checkbox" name="robot" value="无人报价机器人" /><span>无人报价机器人</span></label>
+                  <label><input type="checkbox" name="robot" value="兜底保价一口价机器人" /><span>兜底保价一口价机器人</span></label>
+                  <label><input type="checkbox" name="robot" value="兜底机器人" /><span>兜底机器人</span></label>
+                  <label><input type="checkbox" name="robot" value="精准机器人" /><span>精准机器人</span></label>
+                </div>
+              </div>
+              <div id="condition-fixed" data-condition="fixed" hidden>
+                <span class="field-label">触发说明</span>
+                <p class="fixed-condition-copy" id="fixed-condition-copy"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="switch-field" for="form-enabled">
+                <span><strong>启用规则</strong><small>停用后不参与成交匹配</small></span>
+                <input id="form-enabled" type="checkbox" checked />
+                <i aria-hidden="true"></i>
+              </label>
+            </div>
+            <div class="field">
+              <label for="form-priority">执行优先级</label>
+              <input id="form-priority" type="text" readonly />
+              <small>由触发条件自动决定，数值越小越先执行。</small>
+            </div>
+
+            <div class="field span-2">
+              <label for="form-description">规则说明</label>
+              <textarea id="form-description" name="description" rows="3" maxlength="200" placeholder="补充适用场景或业务约定"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <span id="form-mode-label">新增规则</span>
+          <div>
+            <button class="button" type="button" data-close-dialog>取消</button>
+            <button class="button button-primary" type="submit">保存并生效</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog detail-dialog" id="detail-dialog" aria-labelledby="detail-dialog-title">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-eyebrow" id="detail-dialog-eyebrow">AUDIT TRAIL</span>
+          <h2 id="detail-dialog-title">变更记录</h2>
+          <p id="detail-dialog-subtitle">查看规则配置的历史变化。</p>
+        </div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="dialog-body" id="detail-dialog-body"></div>
+      <div class="dialog-footer">
+        <span>演示数据</span>
+        <button class="button" type="button" data-close-dialog>关闭</button>
+      </div>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="./assets/admin-shell.js"></script>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
